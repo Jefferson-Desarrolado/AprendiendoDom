@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Propiedades de Formularios</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, button { margin: 10px 0; padding: 8px; }
+    .valido { border: 2px solid green; }
+    .invalido { border: 2px solid red; }
+    #mensaje { font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <h2>🧠 Formulario Dinámico (value, checked, disabled)</h2>
+
+  <input type="text" id="nombre" placeholder="Tu nombre">
+  <br>
+
+  <input type="checkbox" id="terminos">
+  <label for="terminos">Acepto los términos y condiciones</label>
+  <br>
+
+  <button id="enviar" disabled>Enviar</button>
+
+  <p id="mensaje"></p>
+
+  <script>
+    const nombre = document.querySelector("#nombre");
+    const terminos = document.querySelector("#terminos");
+    const boton = document.querySelector("#enviar");
+    const mensaje = document.querySelector("#mensaje");
+
+    // 🔹 Habilitar el botón si hay nombre y se aceptan términos
+    function validarFormulario() {
+      if (nombre.value.trim() !== "" && terminos.checked) {
+        boton.disabled = false;
+        mensaje.textContent = "✅ Listo para enviar";
+        nombre.classList.add("valido");
+        nombre.classList.remove("invalido");
+      } else {
+        boton.disabled = true;
+        mensaje.textContent = "❌ Completa todos los campos";
+        nombre.classList.add("invalido");
+        nombre.classList.remove("valido");
+      }
+    }
+
+    nombre.addEventListener("input", validarFormulario);
+    terminos.addEventListener("change", validarFormulario);
+
+    // 🔹 Enviar
+    boton.addEventListener("click", () => {
+      alert(`Formulario enviado por ${nombre.value}`);
+      nombre.value = "";        // limpiar campo
+      terminos.checked = false; // desmarcar checkbox
+      validarFormulario();      // volver a validar
+    });
+  </script>
+  
+
+</body>
+</html>

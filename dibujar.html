@@ -1,0 +1,50 @@
+<style>
+  #cajaOrigen, #cajaDestino {
+    width: 150px; height: 150px;
+    border: 2px dashed gray;
+    margin: 20px; display: inline-block;
+    text-align: center; line-height: 150px;
+    font-weight: bold; border-radius: 10px;
+  }
+  #cajaOrigen { background-color: lightblue; }
+  #cajaDestino { background-color: lightyellow; }
+  .over { background-color: lightgreen; }
+</style>
+
+<div id="cajaOrigen" draggable="true">📦 Arrástrame</div>
+<div id="cajaDestino">🎯 Suéltame aquí</div>
+
+<script>
+const origen = document.getElementById('cajaOrigen');
+const destino = document.getElementById('cajaDestino');
+
+// 🟢 Inicio del arrastre
+origen.addEventListener('dragstart', (e) => {
+  e.dataTransfer.setData('text', e.target.id); // Guardamos el id
+  console.log('Inicio del arrastre');
+});
+
+// 🔁 Mientras se arrastra
+origen.addEventListener('drag', () => console.log('Moviendo...'));
+
+// 🟡 Cuando entra al destino
+destino.addEventListener('dragenter', () => destino.classList.add('over'));
+
+// ⚪ Mientras pasa sobre el destino
+destino.addEventListener('dragover', (e) => e.preventDefault()); // Necesario para permitir el drop
+
+// 🔴 Cuando sale del área
+destino.addEventListener('dragleave', () => destino.classList.remove('over'));
+
+// 🟢 Cuando se suelta
+destino.addEventListener('drop', (e) => {
+  e.preventDefault();
+  destino.classList.remove('over');
+  const id = e.dataTransfer.getData('text');
+  destino.textContent = `✅ Soltaste ${id}`;
+  console.log('Elemento soltado:', id);
+});
+
+// 🏁 Fin del arrastre
+origen.addEventListener('dragend', () => console.log('Fin del arrastre'));
+</script>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #content{
+        border-radius: 20px;
+        background-color: aquamarine;
+        margin-left: 50px;
+        margin-right: 50px;
+        width: 100px;
+        height: 100px;
+        
+    }
+</style>
+<body>
+    <div id="content" draggable="true"></div>
+    <p id="cordenadas"></p>
+</body>
+</html>
+<script>
+    let cordenadas=document.querySelector("#cordenadas");
+    let content=document.querySelector("#content");
+    content.addEventListener("dragstart",(e)=>{
+        cordenadas.textContent=`Cordenadas -->${e.x} , ${e.y}`;
+    });
+</script>

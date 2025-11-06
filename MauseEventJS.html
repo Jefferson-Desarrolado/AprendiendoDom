@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Seguir el Mouse</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: #121212;
+      overflow: hidden;
+      cursor: none; /* ocultamos el cursor original */
+    }
+    .cursor {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: gold;
+      border-radius: 50%;
+      pointer-events: none; /* evita bloquear clics */
+      transform: translate(-50%, -50%);
+      transition: 0.05s linear; /* suaviza el movimiento */
+      box-shadow: 0 0 10px gold;
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor"></div>
+
+  <script>
+    const cursor = document.querySelector('.cursor');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+    });
+  </script>
+</body>
+</html>

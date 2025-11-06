@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .title{
+        text-align: center;
+        color: brown;
+        position: relative;
+        
+    }.title::before{
+        background-color: aqua;
+
+    }#textcontent{
+        background-color: antiquewhite;
+        padding: auto;
+    }
+</style>
+<body>
+    <h1 class="title">NODE CLASE</h1>
+    <h1 id="titulo">Hola Primer Titulo</h1>
+    <p1 id="id">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ratione sint tempora nostrum pariatur expedita, quidem doloribus laborum earum nihil laboriosam minus debitis necessitatibus eveniet sapiente saepe eum excepturi id deserunt.</p1>
+    <div id="textcontent">
+        <h2 id="idhijo">Subtitulo</h2>
+        <h2>tercer titulo</h2>
+        <p1>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Magnam odit praesentium culpa ex, nesciunt nemo recusandae sit, veritatis ullam excepturi commodi labore laudantium hic esse ducimus expedita sequi illum architecto.</p1>
+    </div>
+</body>
+</html>
+<script>
+    //Propiedad 1 nodeName de la clase NODE 
+    let obj=document.getElementById("titulo");
+    let tipodenodo=obj.nodeName;
+    console.log(tipodenodo);
+    //propiedad 2  nodeValue -->calor del nodo
+    let id=document.getElementById("id");
+    const valordelnodo=id.nodeValue;
+    console.log(valordelnodo);
+    //propiedad 3 textContext --->valor de los nodos hijos
+    let obj1=document.getElementById("textcontent");
+    let datosDentro=obj1.textContent;
+    console.log(datosDentro);
+    //propiedad 4 parentNode  nodo padre -->retorna el nombre de la clase o id padre
+    let hijo=document.getElementById("idhijo");
+    console.log("nombre    ------>"+hijo.parentNode.id);
+    //propiedad 5 node childNodes devuelve una lista con sus nodoshijos
+    let obj3=document.getElementById("textcontent");
+    let ListNodos=obj3.childNodes;
+    console.log(ListNodos[0]);
+    
+
+</script>

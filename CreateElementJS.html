@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="cuerpo">
+    <label>Comentarios</label>
+    <br>
+    <input type="text" id="ident">
+    <button id="boton">Comentar</button>
+</body>
+</html>
+<script>
+    let comentario=document.querySelector("#ident");
+    let boton=document.querySelector("#boton");
+    let cuerpo=document.querySelector("#cuerpo");
+    boton.addEventListener("click",()=>{
+        let valor=comentario.value;
+        let nodoSpan=document.createElement("span");
+     
+        cuerpo.appendChild(nodoSpan);
+        nodoSpan.textContent=valor;
+      
+        let br=document.createElement("br");
+        nodoSpan.appendChild(br);
+    })
+</script>

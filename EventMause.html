@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Eventos del Mouse</title>
+<style>
+  #caja {
+    width: 200px;
+    height: 200px;
+    background: lightgray;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 200px;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<div id="caja">Pasa el mouse</div>
+
+<script>
+  const caja = document.querySelector("#caja");
+
+  caja.addEventListener("mouseenter", () => {
+    caja.style.background = "lightgreen";
+    caja.textContent = "Dentro 🟢";
+  });
+
+  caja.addEventListener("mouseleave", () => {
+    caja.style.background = "lightgray";
+    caja.textContent = "Fuera ⚪";
+  });
+
+  caja.addEventListener("click", () => {
+    caja.style.background = "lightblue";
+    caja.textContent = "¡Click! 🖱️";
+  });
+
+  caja.addEventListener("dblclick", () => {
+    caja.style.background = "gold";
+    caja.textContent = "¡Doble click! ⭐";
+  });
+  
+</script>
+</body>
+</html>

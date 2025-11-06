@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Div centrado</title>
+  <style>
+    /* Ocupa toda la pantalla y usa flexbox para centrar */
+    body {
+      height: 100vh;               /* 100% del alto de la ventana */
+      margin: 0;
+      display: flex;               /* activa flexbox */
+      justify-content: center;     /* centra horizontalmente */
+      align-items: center;         /* centra verticalmente */
+      background-color: #f2f2f2;   /* color de fondo */
+    }
+
+    /* El div centrado */
+    #centrado {
+      width: 200px;
+      height: 200px;
+      background-color: #4a90e2;
+      color: white;
+      display: flex;               /* para centrar el texto dentro */
+      justify-content: center;
+      align-items: center;
+      border-radius: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="centrado">Div centrado</div>
+</body>
+</html>
+<script>
+    //metodo de append child 1. Se necesita de un obj de document 
+    //para el create
+    let contenedot=document.getElementById("centrado");
+    const NuevoParrafo=document.createElement("p");
+    NuevoParrafo.textContent="\n\n hola soy un parrafo";
+    contenedot.appendChild(NuevoParrafo);
+</script>

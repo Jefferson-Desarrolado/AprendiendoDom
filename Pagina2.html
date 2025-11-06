@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="boton">Lanzar</button>
+</body>
+</html>
+<script>
+  const boton = document.getElementById("boton");
+
+  boton.addEventListener("saludo", () => {
+    alert("¡Evento personalizado recibido! 😄");
+  });
+
+  const evento = new CustomEvent("saludo");
+  boton.dispatchEvent(evento); // 🔔 Lanza el evento al cargar
+</script>

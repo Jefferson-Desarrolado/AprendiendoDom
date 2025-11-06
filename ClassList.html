@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .destacado{
+        background-color: brown;
+    }.nodestacado{
+         background-color: rgb(246, 177, 16);
+    }div{
+        border-color: blue;
+    }
+</style>
+<body>
+    <div id="carta1">Cartas 1 </div>
+    <div id="carta2">Cartas 2 </div>
+</body>
+</html>
+<script>
+    let destacado=document.querySelector("#carta1");
+    let nodestacado=document.querySelector("#carta2");
+    destacado.addEventListener("click",()=>{
+           destacado.classList.toggle("destacado")
+    });
+    nodestacado.addEventListener("click",()=>{
+        nodestacado.classList.toggle("nodestacado")
+    });
+</script>

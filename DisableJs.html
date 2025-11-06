@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=ç, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="campo" type="text" disabled>
+    <button id="apagar">Apagar</button>
+    <button id="Prender">Prender</button>
+    <div id="cuadro">Pasa el mouse por encima</div>
+    <div id="card">Tarjeta</div>
+</body>
+</html>
+<script>
+    const card = document.getElementById("card");
+
+Object.assign(card.style, {
+  backgroundColor: "tomato",
+  color: "white",
+  padding: "15px",
+  borderRadius: "10px",
+  textAlign: "center",
+  boxShadow: "2px 2px 10px rgba(0,0,0,0.3)"
+});
+    let campo=document.querySelector("#campo");
+    let apagar=document.querySelector("#apagar");
+    let Prender=document.querySelector("#Prender");
+    apagar.addEventListener("click",()=>{
+        campo.disabled=true;
+    });
+    Prender.addEventListener("click",()=>{
+        campo.disabled=false;
+    });
+    const cuadro = document.getElementById("cuadro");
+  cuadro.style.width = "200px";
+  cuadro.style.height = "100px";
+  cuadro.style.backgroundColor = "gray";
+  cuadro.style.transition = "0.3s";
+
+  cuadro.addEventListener("mouseenter", () => {
+    cuadro.style.backgroundColor = "blue";
+  });
+
+  cuadro.addEventListener("mouseleave", () => {
+    cuadro.style.backgroundColor = "gray";
+  });
+</script>

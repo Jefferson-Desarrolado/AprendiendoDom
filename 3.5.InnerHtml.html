@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+  .ident {
+  text-align: center;
+  background-color: aquamarine;
+  border-radius: 10px;
+  line-height: 100px;
+  width: 100px;
+  height: 100px;
+  overflow-y: scroll;
+  margin-left: 50px;
+  margin-top: 50px;
+}
+
+</style>
+<body>
+    <p class="p">Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloribus officiis odio neque vero asperiores qui ea deleniti! Voluptate a animi nisi totam inventore accusantium quisquam eligendi similique, odio odit quam.</p>
+    <div class="ident">
+    <p>Línea 1</p>
+    <p>Línea 2</p>
+    <p>Línea 3</p>
+    <p>Línea 4</p>
+    <p>Línea 5</p>
+    <p>Línea 6</p>
+    <p>Línea 7</p>
+    <p>Línea 8</p>
+    </div>
+</body>
+</html>
+<script>
+    let elemtno=document.querySelector(".p");
+    let titulo=elemtno.innerHTML="<h1>Cambio</h1>";
+    console.log("Lectura con InnerHtml----->"+elemtno.innerHTML);
+    const div = document.querySelector(".ident");
+    div.scrollTop = 10; // mueve el scroll 100px hacia abajo
+
+</script>

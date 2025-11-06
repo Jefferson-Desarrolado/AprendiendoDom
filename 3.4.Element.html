@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #imagenId{
+        height: 300px;
+        width: 300px;
+    }
+</style>
+<body>
+    <h1>Clase Element</h1>
+    <img id="imagenId" src="mv.jpg" alt="imagen">
+    <div id="id">Contenido</div>
+    <P id="idId">Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic non repellendus corporis voluptas, culpa ipsam neque blanditiis totam optio debitis veniam cum nemo, eveniet possimus quod libero eos. Nisi, vero!</P>
+</body>
+</html>
+<script>
+    //propiedades de Element 1. attributes
+    let imagen=document.querySelector("#imagenId");
+    let atributo=imagen.attributes[0].name;
+    let atributoValor=imagen.attributes[0].value;
+    console.log(atributo);
+    console.log(atributoValor);
+    //porpiedad de Elemento 2. clasList
+    let obj=document.querySelector("#id");
+    obj.classList.add("claseA");
+    console.log("------->"+obj.attributes[1].name);
+    console.log("------->"+obj.attributes[1].value);
+    //Propuedad de Element 2. ClassName
+    console.log("Elmento Principal :"+obj.className);
+    //Propiedad ID de Element 
+    let Ide=document.querySelector("#idId");
+    console.log("Propiedad de ID "+Ide.id);
+    Ide="hola";
+    //Propiedad Element TagName=>Devuelve Elemento html
+    let ob3=document.querySelector("#idId");
+    console.log("TagName Propiedad el elemento es -->"+ob3.tagName)
+    //Propiedad Element InnerHtml
+    
+</script>

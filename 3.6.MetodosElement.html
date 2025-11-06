@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #identificador{
+        border-color: brown;
+        background-color: aquamarine;
+        margin-left: 100px;
+        margin-right: 100px;
+        height: 200px;
+        width: 200px;
+        scrollbar-color: calc(#4a90e2);
+        overflow-y: scroll;
+        
+    }
+</style>
+<body>
+    <div id="identificador">
+    
+    </div>
+</body>
+</html>
+<script>
+    //Metodo 1 de la Clase Element---->getAttribute
+    //---->Obtiene informacion del atributo
+    let obj=document.querySelector("#identificador");
+    console.log(obj.getAttribute("id"));
+</script>

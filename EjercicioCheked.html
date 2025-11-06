@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo Checked</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 40px;
+      
+    }
+
+    .mensaje {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input[type="checkbox"]:checked + label {
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <input type="checkbox" id="miCheck">
+  <label for="miCheck">Activar modo verde</label>
+  <div id="mensaje" class="mensaje">Sin activar</div>
+
+  <script>
+    const check = document.querySelector("#miCheck");
+    const mensaje = document.querySelector("#mensaje");
+
+    check.addEventListener("change", () => {
+      if (check.checked) {
+        mensaje.textContent = "✅ Activado";
+        mensaje.style.color = "green";
+        document.body.style.backgroundColor = "green";
+
+
+      } else {
+        mensaje.textContent = "❌ Desactivado";
+        mensaje.style.color = "red";
+        document.body.style.backgroundColor = "red";
+      }
+    });
+  </script>
+
+</body>
+</html>

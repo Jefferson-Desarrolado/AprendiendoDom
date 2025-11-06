@@ -1,0 +1,24 @@
+<div id="caja"></div>
+
+<style>
+#caja {
+  width: 100px;
+  height: 100px;
+  background: tomato;
+  animation: mover 2s infinite;
+}
+
+@keyframes mover {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(100px); }
+  100% { transform: translateX(0); }
+}
+</style>
+
+<script>
+const caja = document.getElementById("caja");
+
+caja.addEventListener("animationstart", () => console.log("Animación iniciada"));
+caja.addEventListener("animationiteration", () => console.log("Repetición de animación"));
+caja.addEventListener("animationend", () => console.log("Animación terminada"));
+</script>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Evento dragenter</title>
+  <style>
+    #box {
+      width: 100px;
+      height: 100px;
+      background: coral;
+      border-radius: 10px;
+    }
+
+    #zona {
+      width: 200px;
+      height: 200px;
+      border: 3px dashed gray;
+      margin-top: 30px;
+      transition: background 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <div id="box" draggable="true"></div>
+  <div id="zona"></div>
+
+  <script>
+    const box = document.querySelector("#box");
+    const zona = document.querySelector("#zona");
+
+    zona.addEventListener("dragenter", (e) => {
+      zona.style.background = "lightgreen";
+      zona.textContent = "📦 Entró el objeto";
+      console.log("Entró en el área de drop");
+    });
+  </script>
+</body>
+</html>
